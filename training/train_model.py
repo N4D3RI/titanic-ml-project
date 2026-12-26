@@ -13,7 +13,6 @@ import matplotlib
 
 matplotlib.use("Agg")  # headless: no display in a container
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 import seaborn as sns
 from sklearn.ensemble import RandomForestClassifier

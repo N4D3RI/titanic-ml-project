@@ -2,7 +2,7 @@
 
 import json
 import os
-from typing import Any, Dict, List
+from typing import Any
 
 import joblib
 import pandas as pd
@@ -23,7 +23,7 @@ METADATA_PATH = f"{MODELS_DIR}/model_metadata.json"
 try:
     model = joblib.load(MODEL_PATH)
     label_encoders = joblib.load(ENCODERS_PATH)
-    with open(METADATA_PATH, "r") as f:
+    with open(METADATA_PATH) as f:
         metadata = json.load(f)
     print("Model and preprocessing artifacts loaded successfully!")
 except Exception as e:  # noqa: BLE001 - the API must still start to report the error
@@ -61,7 +61,7 @@ class PredictionOutput(BaseModel):
     survived: int                     # 0 or 1
     survival_probability: float       # Probability of survival
     prediction_confidence: str        # High, Medium, or Low
-    passenger_profile: Dict[str, Any]  # Passenger characteristics
+    passenger_profile: dict[str, Any]  # Passenger characteristics
 
 
 def preprocess_passenger(passenger_data: dict) -> pd.DataFrame:
@@ -183,7 +183,7 @@ async def predict_survival(passenger: PassengerInput):
             passenger_profile=passenger_profile,
         )
     except Exception as e:  # noqa: BLE001
-        raise HTTPException(status_code=400, detail=f"Prediction error: {str(e)}")
+        raise HTTPException(status_code=400, detail=f"Prediction error: {e}") from e
 
 
 @app.get("/model-info")
@@ -202,7 +202,7 @@ async def model_info():
 
 
 @app.post("/predict-batch")
-async def predict_batch(passengers: List[PassengerInput]):
+async def predict_batch(passengers: list[PassengerInput]):
     """Predict survival for multiple passengers in one call."""
     if model is None:
         raise HTTPException(status_code=503, detail="Model not loaded")
@@ -219,7 +219,7 @@ async def predict_batch(passengers: List[PassengerInput]):
             )
         return {"predictions": results, "count": len(results)}
     except Exception as e:  # noqa: BLE001
-        raise HTTPException(status_code=400, detail=f"Batch prediction error: {str(e)}")
+        raise HTTPException(status_code=400, detail=f"Batch prediction error: {e}") from e
 
 
 if __name__ == "__main__":
