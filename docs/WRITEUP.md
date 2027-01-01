@@ -84,8 +84,8 @@ titanic-ml-project/
 │   ├── Dockerfile             # Jupyter environment for experimentation
 │   ├── requirements.txt
 │   ├── train_model.py         # full training pipeline
-│   ├── data/titanic.csv       # raw dataset (891 passengers)
-│   └── models/                # artifacts produced by training
+│   ├── data/titanic.csv       # raw dataset, downloaded (not in git)
+│   └── models/                # training output (not in git)
 ├── serving/
 │   ├── Dockerfile             # the published image
 │   ├── requirements.txt
@@ -108,6 +108,15 @@ Missing values are imputed before feature engineering: Age and Fare with the med
 Most important features, by Gini importance: Sex (0.28), Fare (0.17), Title (0.13), Age (0.12), Pclass (0.09).
 
 ## Reproducing the training
+
+The dataset is not committed. Download the public 891 row copy first:
+
+```bash
+curl -sSL -o training/data/titanic.csv --create-dirs \
+  https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv
+```
+
+Then train:
 
 ```bash
 cd training

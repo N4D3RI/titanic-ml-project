@@ -45,7 +45,7 @@ curl -X POST http://localhost:8000/predict \
 
 ## Layout
 
-* `training/` builds the model from the raw data
+* `training/` builds the model from the raw data (download it first, see the writeup)
 * `serving/` holds the API and the Docker image, with no training code inside
 * `tests/` checks the API against the shipped model
 

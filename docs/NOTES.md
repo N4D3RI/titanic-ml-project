@@ -33,8 +33,8 @@ titanic-ml-project/
 │   ├── Dockerfile
 │   ├── requirements.txt
 │   ├── train_model.py
-│   ├── data/titanic.csv
-│   └── models/
+│   ├── data/titanic.csv   # downloaded, not in git
+│   └── models/            # training output, not in git
 ├── serving/
 │   ├── Dockerfile
 │   ├── requirements.txt
@@ -48,7 +48,7 @@ The two folders each have their own `Dockerfile` and `requirements.txt`. That is
 **Dataset.** Kaggle's download needs a login. The same 891-row file is mirrored publicly:
 
 ```bash
-curl -sSL -o training/data/titanic.csv \
+curl -sSL -o training/data/titanic.csv --create-dirs \
   https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv
 ```
 
